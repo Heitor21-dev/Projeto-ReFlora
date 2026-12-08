@@ -7,7 +7,7 @@
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
     <title>ReFlora — Inteligência ambiental para regenerar o futuro</title>
-    <link rel="icon" href="assets/images/logo.png">
+    <link rel="icon" href="assets/logo_favicon.jpeg">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -15,21 +15,21 @@
 <body>
     <a class="skip" href="#mapa">Pular para o mapa</a>
     <header>
-        <a class="logo" href="#inicio" aria-label="ReFlora — Mapeamento de áreas desmatadas"><img
-                src="assets/images/logo.png" alt="" width="53"
-                height="50"><span><strong>ReFlora</strong><small>Mapeamento de áreas desmatadas</small></span></a>
+        <a class="logo" href="#inicio" aria-label="ReFlora — Mapeamento de áreas desmatadas"><img src="assets/logo.png"
+                alt="" width="53" height="50"><span><strong>ReFlora</strong><small>Mapeamento de áreas
+                    desmatadas</small></span></a>
         <nav aria-label="Principal">
             <a href="#inicio">Início</a>
             <a href="#problema">Problema</a>
-            <a href="#sobre">Sobre</a></nav>
+            <a href="#sobre">Sobre</a>
             <a href="#mapa">Mapa</a>
             <a href="#camadas">Camadas</a>
-            
+        </nav>
     </header>
     <main>
+        <!-- Hero -->
         <section class="hero" id="inicio" aria-labelledby="h1">
-            <div class="heroimg"><img src="assets/images/hero1.jpg"
-                    alt="Mão segurando um pequeno monte de terra com uma árvore jovem crescendo, sobre fundo verde desfocado">
+            <div class="heroimg"><img src="assets/hero.jpeg" alt="vista da copa das árvores em um ambiente florestal">
             </div>
             <div class="shade"></div>
             <div class="hin">
@@ -40,13 +40,37 @@
                 <p><a href="#mapa"><button class="pri" type="button">Iniciar análise</button></a> <a
                         href="#sobre"><button type="button">Conhecer o ReFlora</button></a></p>
                 <div class="stats glass" role="list" aria-label="Indicadores fictícios de demonstração">
-                    <div role="listitem"><b data-n="12480">0</b><span>hectares mapeados*</span></div>
-                    <div role="listitem"><b data-n="326">0</b><span>áreas diagnosticadas*</span></div>
-                    <div role="listitem"><b data-n="87">0</b><span>espécies nativas*</span></div>
-                </div>
-            </div>
-        </section>
+                    <!-- Hectares mapeados -->
+                    <div role="listitem">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <b data-n="851" style="display: inline !important; width: auto !important;">0</b>
+                            <b style="display: inline !important; width: auto !important;">Milhões</b>
+                        </div>
+                        <span>hectares mapeados no Brasil</span>
+                    </div>
 
+                    <!-- Áreas diagnosticadas -->
+                    <div role="listitem">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <b data-n="550" style="display: inline !important; width: auto !important;">0</b>
+                            <b style="display: inline !important; width: auto !important;">Mil</b>
+                        </div>
+                        <span>áreas diagnosticadas</span>
+                    </div>
+
+                    <!-- Espécies nativas -->
+                    <div role="listitem">
+                        <div style="display: flex; align-items: center; justify-content: center; gap: 8px;">
+                            <b data-n="46" style="display: inline !important; width: auto !important;">0</b>
+                            <b style="display: inline !important; width: auto !important;">Mil</b>
+                        </div>
+                        <span>espécies nativas</span>
+                    </div>
+
+                    <!-- <small style="color:var(--m)">Números fictícios, apenas demonstrativos.</small> -->
+                </div>
+        </section>
+        <!-- Problema -->
         <section class="sec" id="problema" aria-labelledby="hpb">
             <h2 class="big" id="hpb">Planejar a restauração ainda é lento, caro e disperso.</h2>
             <p class="sub">O ReFlora nasce para reunir informação ambiental em um só lugar, de forma pública e gratuita.
@@ -102,7 +126,8 @@
                 </article>
             </div>
         </section>
-        <!-- SOBRE -->
+
+        <!-- Sobre -->
         <section class="sec" id="sobre" aria-labelledby="hs">
             <h2 class="big" id="hs">O que o projeto quer mudar.</h2>
             <div class="change">
@@ -133,7 +158,16 @@
             </div>
         </section>
 
-        <!-- MAPA -->
+        <!-- Passos -->
+        <section class="sec" id="passos" aria-labelledby="hp">
+            <h2 class="big" id="hp">Da página inicial ao resultado em sete passos.</h2>
+            <p class="sub">Cada etapa abaixo acompanha o que você faz no mapa logo adiante.</p>
+            <ol class="stepper" id="stepper" aria-label="Etapas da consulta"></ol>
+            <p style="text-align:center;margin-top:44px"><a href="#mapa"><button class="pri" type="button"
+                        id="consultar">Consultar agora</button></a></p>
+        </section>
+
+        <!-- Mapa -->
         <section class="sec wide" id="mapa" aria-labelledby="hm">
             <h2 class="big" id="hm">Busque um endereço ou CEP e veja a área.</h2>
             <form class="busca" id="busca" role="search">
@@ -152,26 +186,46 @@
                 <aside class="side" id="side" aria-live="polite"></aside>
             </div>
         </section>
-
+        <!-- Espécies -->
         <section class="sec" id="especies" aria-labelledby="he" hidden>
             <h2 class="big" id="he">Árvores e plantas recomendadas para este local.</h2>
             <p class="sub" id="espnote"></p>
             <div class="grid" id="cards"></div>
         </section>
 
-        <!-- CAMADAS -->
+        <!-- Camadas -->
         <section class="sec" id="camadas" aria-labelledby="hc2">
             <div class="two">
                 <div>
                     <h2 class="big" id="hc2">Camadas de dados, lidas em conjunto.</h2>
-                    <p class="sub">A proposta do ReFlora é cruzar informações ambientais, climáticas e de solo para
-                        apoiar a recomendação de espécies nativas e o planejamento da restauração.</p>
-                    <p class="note"><b>Fontes integradas (gratuitas):</b> OpenStreetMap + Leaflet (mapa), Overpass
-                        (cobertura mapeada), Flora e Funga do Brasil, GBIF (inclui registros de herbário), iNaturalist e
-                        Wikipédia (fotos). <b>Em desenvolvimento:</b> camada oficial do MapBiomas e modelo de
-                        recomendação por IA.</p>
-                    <p class="note"><b>Neste protótipo:</b> a lista de espécies é curada e não depende do local; nomes,
-                        famílias e fotos vêm de fontes reais.</p>
+                    <style>
+                        .note a {
+                            color: inherit;
+                            font-weight: 500;
+                            text-decoration: none;
+                            text-underline-offset: 3px;
+                            transition: all 0.2s ease;
+                        }
+
+                        .note a:hover {
+                            color: #35d487;
+                        }
+                    </style>
+
+                    <p class="sub">
+                        A proposta do ReFlora é cruzar informações ambientais, climáticas e de solo para
+                        apoiar a recomendação de espécies nativas e o planejamento da restauração.
+                    </p>
+                    <p class="note">
+                        <b>Fontes integradas:</b> <br>
+                        <a href="https://openstreetmap.org" target="_blank" rel="noopener">OpenStreetMap</a> +
+                        <a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a> (mapa),<br>
+                        <a href="https://jbrj.gov.br" target="_blank" rel="noopener">Flora e Funga do Brasil</a> e
+                        <a href="https://jbrj.gov.br" target="_blank" rel="noopener">Herbário Virtual Reflora (JBRJ)</a>
+                        <br><a href="https://mapbiomas.org" target="_blank" rel="noopener">MapBiomas</a> (cobertura da
+                        terra).
+                    </p>
+
                 </div>
                 <div class="stack" role="img"
                     aria-label="Quatro camadas empilhadas: relevo, solo, clima e recomendação">
@@ -183,15 +237,21 @@
             </div>
         </section>
 
+
     </main>
-    <footer>Copyright © 2026. ReFlora — Inteligência ambiental para regenerar o futuro</footer>
+    <footer style="text-align: center; padding: 24px 16px; font-size: 0.9rem; line-height: 1.6; opacity: 0.9;">
+        <strong>ReFlora</strong> — Mapeamento de Áreas Desmatadas<br>
+        <span style="font-size: 0.82rem; opacity: 0.8;">
+            Os indicadores exibidos nesta interface têm caráter demonstrativo e não substituem laudo técnico ou parecer
+            ambiental oficial.
+        </span>
+    </footer>
 
     <dialog id="dlg">
         <div id="dc"></div>
         <p><button id="dx" type="button">Fechar</button></p>
     </dialog>
-    <button id="ap" type="button" aria-expanded="false" aria-controls="app" aria-label="Acessibilidade">♿
-        Acessibilidade</button>
+    <button id="ap" type="button" aria-expanded="false" aria-controls="app">♿ Acessibilidade</button>
     <div id="app" role="region" aria-label="Painel de acessibilidade">
         <div style="display:flex;gap:8px"><button id="fm" type="button" aria-label="Diminuir fonte">A−</button><button
                 id="fp" type="button" aria-label="Aumentar fonte">A+</button></div>
@@ -200,9 +260,10 @@
         <label class="chk"><input type="checkbox" id="cau"> Ler respostas em voz alta</label>
         <small style="color:var(--m)">Atalhos: Alt+C chat · Alt+A este painel · Esc fecha.</small>
     </div>
-    <button id="fab" class="pri" type="button" aria-expanded="false" aria-controls="chat">💬 ReFlora Chat</button>
-    <div id="chat" role="dialog" aria-label="ReFlora Chat, assistente de inteligência ambiental">
-        <div style="padding:12px;border-bottom:1px solid var(--b)"><b>ReFlora Chat</b><br><small
+    <button id="fab" class="pri" type="button" aria-expanded="false" aria-controls="chat">💬 Consultar ReFlora
+        IA</button>
+    <div id="chat" role="dialog" aria-label="ReFlora IA, assistente de inteligência ambiental">
+        <div style="padding:12px;border-bottom:1px solid var(--b)"><b>ReFlora IA</b><br><small
                 style="color:var(--m)">Assistente demonstrativo, com respostas prontas.</small></div>
         <div id="log" aria-live="polite"></div>
         <div class="chips" id="chips"></div>
@@ -211,21 +272,14 @@
                 aria-label="Ouvir a última resposta">🔊</button><button id="ss" type="button"
                 aria-label="Parar a leitura">⏹</button></div>
     </div>
+    <script src="js/utils.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/steps.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-    <script src="js/core/utils.js"></script>
-    <script src="js/core/config.js"></script>
-    <script src="js/data/species.js"></script>
-    <script src="js/api/geocode.js"></script>
-    <script src="js/api/flora.js"></script>
-    <script src="js/api/gbif.js"></script>
-    <script src="js/api/photos.js"></script>
-    <script src="js/api/landcover.js"></script>
-    <script src="js/ui/home.js"></script>
-    <script src="js/ui/steps.js"></script>
-    <script src="js/map/map.js"></script>
-    <script src="js/features/analysis.js"></script>
-    <script src="js/ui/assistant.js"></script>
-    <script src="js/ui/a11y.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/assistant.js"></script>
+    <script src="js/a11y.js"></script>
 </body>
 
 </html>

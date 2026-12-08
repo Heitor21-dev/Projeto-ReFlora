@@ -1,4 +1,5 @@
 /* ---------- Mapa (Leaflet + OpenStreetMap), busca por endereço/CEP e MapBiomas ---------- */
+const MAPBIOMAS_TILE_URL=""; /* opcional: modelo XYZ do MapBiomas, ex.: https://servidor/{z}/{x}/{y}.png (veja README) */
 const fmt=n=>n.toFixed(1).replace(".",",");
 let sel=null,rad=3,ctx=null,mode="init",busy=false,mk=null,ci=null,mb=null;
 const map=L.map("map").setView([-15.8,-47.9],4);
@@ -17,6 +18,12 @@ function pick(lat,lng,label,fit){if(busy)return;sel={lat,lng,label:label||"Ponto
  $("#coord").textContent=`${lat.toFixed(5)}, ${lng.toFixed(5)}`;
  if(mode!=="sel"){sideSel();$("#especies").hidden=true}
  $("#cc").textContent=sel.label;setStep(4);upd();if(fit)map.fitBounds(ci.getBounds(),{padding:[24,24]})}
+async function geocode(q){const cep=q.replace(/\D/g,""),c=[q+", Brasil"];
+ if(/^\d{5}-?\d{3}$/.test(q)){const r=await(await fetch(`https://viacep.com.br/ws/${cep}/json/`)).json();if(r.erro)throw new Error("CEP não encontrado.");
+  c.length=0;c.push([r.logradouro,r.bairro,r.localidade,r.uf].filter(Boolean).join(", ")+", Brasil",`${r.localidade}, ${r.uf}, Brasil`)}
+ for(const t of c){const j=await(await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&accept-language=pt-BR&q="+encodeURIComponent(t))).json();
+  if(j[0])return{lat:+j[0].lat,lng:+j[0].lon,label:j[0].display_name}}
+ throw new Error("Local não encontrado. Tente incluir cidade e estado.")}
 $("#busca").onsubmit=async e=>{e.preventDefault();const q=$("#q").value.trim(),b=$("#bb");if(!q||busy)return;
  b.disabled=true;b.textContent="Buscando…";$("#qerr").textContent="";
  try{const g=await geocode(q);pick(g.lat,g.lng,g.label,true)}catch(x){$("#qerr").textContent=x.message||"Falha na busca. Verifique sua conexão."}
