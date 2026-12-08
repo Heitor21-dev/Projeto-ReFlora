@@ -18,9 +18,13 @@
         <a class="logo" href="#inicio" aria-label="ReFlora — Mapeamento de áreas desmatadas"><img
                 src="assets/images/logo.png" alt="" width="53"
                 height="50"><span><strong>ReFlora</strong><small>Mapeamento de áreas desmatadas</small></span></a>
-        <nav aria-label="Principal"><a href="#inicio">Início</a><a href="#problema">Problema</a><a
-                href="#passos">Passos</a><a href="#mapa">Mapa</a><a href="#especies">Espécies</a><a
-                href="#camadas">Camadas</a><a href="#sobre">Projeto</a></nav>
+        <nav aria-label="Principal">
+            <a href="#inicio">Início</a>
+            <a href="#problema">Problema</a>
+            <a href="#sobre">Sobre</a></nav>
+            <a href="#mapa">Mapa</a>
+            <a href="#camadas">Camadas</a>
+            
     </header>
     <main>
         <section class="hero" id="inicio" aria-labelledby="h1">
@@ -40,7 +44,6 @@
                     <div role="listitem"><b data-n="326">0</b><span>áreas diagnosticadas*</span></div>
                     <div role="listitem"><b data-n="87">0</b><span>espécies nativas*</span></div>
                 </div>
-                <small style="color:var(--m)">*Números fictícios, apenas demonstrativos.</small>
             </div>
         </section>
 
@@ -99,63 +102,7 @@
                 </article>
             </div>
         </section>
-
-        <section class="sec" id="passos" aria-labelledby="hp">
-            <h2 class="big" id="hp">Da página inicial ao resultado em sete passos.</h2>
-            <p class="sub">Cada etapa abaixo acompanha o que você faz no mapa logo adiante.</p>
-            <ol class="stepper" id="stepper" aria-label="Etapas da consulta"></ol>
-            <p style="text-align:center;margin-top:44px"><a href="#mapa"><button class="pri" type="button"
-                        id="consultar">Consultar agora</button></a></p>
-        </section>
-
-        <section class="sec wide" id="mapa" aria-labelledby="hm">
-            <h2 class="big" id="hm">Busque um endereço ou CEP e veja a área.</h2>
-            <form class="busca" id="busca" role="search">
-                <div><label for="q">Endereço ou CEP</label><input id="q" type="search" autocomplete="off"
-                        placeholder="Ex.: 32010-000 ou Av. Amazonas, 1000, Contagem" required></div><button class="pri"
-                    id="bb" type="submit">Buscar</button>
-            </form>
-            <p class="err" id="qerr" role="alert"></p>
-            <ol class="chips2" id="chips2" aria-label="Progresso"></ol>
-            <div class="mapgrid">
-                <div class="mapbox">
-                    <div id="map"
-                        aria-label="Mapa interativo do OpenStreetMap. Use as setas para mover e + ou − para ampliar.">
-                    </div><span class="coord" id="coord">Busque um endereço ou CEP</span>
-                </div>
-                <aside class="side" id="side" aria-live="polite"></aside>
-            </div>
-        </section>
-
-        <section class="sec" id="especies" aria-labelledby="he" hidden>
-            <h2 class="big" id="he">Árvores e plantas recomendadas para este local.</h2>
-            <p class="sub" id="espnote"></p>
-            <div class="grid" id="cards"></div>
-        </section>
-
-        <section class="sec" id="camadas" aria-labelledby="hc2">
-            <div class="two">
-                <div>
-                    <h2 class="big" id="hc2">Camadas de dados, lidas em conjunto.</h2>
-                    <p class="sub">A proposta do ReFlora é cruzar informações ambientais, climáticas e de solo para
-                        apoiar a recomendação de espécies nativas e o planejamento da restauração.</p>
-                    <p class="note"><b>Fontes integradas (gratuitas):</b> OpenStreetMap + Leaflet (mapa), Overpass
-                        (cobertura mapeada), Flora e Funga do Brasil, GBIF (inclui registros de herbário), iNaturalist e
-                        Wikipédia (fotos). <b>Em desenvolvimento:</b> camada oficial do MapBiomas e modelo de
-                        recomendação por IA.</p>
-                    <p class="note"><b>Neste protótipo:</b> a lista de espécies é curada e não depende do local; nomes,
-                        famílias e fotos vêm de fontes reais.</p>
-                </div>
-                <div class="stack" role="img"
-                    aria-label="Quatro camadas empilhadas: relevo, solo, clima e recomendação">
-                    <div class="layer" style="--y:120px;--c:#123d28cc">Relevo</div>
-                    <div class="layer" style="--y:42px;--c:#2a7d4fdd">Solo</div>
-                    <div class="layer" style="--y:-36px;--c:#c98a4acc">Clima</div>
-                    <div class="layer" style="--y:-114px;--c:#4fd27acc">Recomendação</div>
-                </div>
-            </div>
-        </section>
-
+        <!-- SOBRE -->
         <section class="sec" id="sobre" aria-labelledby="hs">
             <h2 class="big" id="hs">O que o projeto quer mudar.</h2>
             <div class="change">
@@ -185,15 +132,66 @@
                 </div>
             </div>
         </section>
+
+        <!-- MAPA -->
+        <section class="sec wide" id="mapa" aria-labelledby="hm">
+            <h2 class="big" id="hm">Busque um endereço ou CEP e veja a área.</h2>
+            <form class="busca" id="busca" role="search">
+                <div><label for="q">Endereço ou CEP</label><input id="q" type="search" autocomplete="off"
+                        placeholder="Ex.: 32010-000 ou Av. Amazonas, 1000, Contagem" required></div><button class="pri"
+                    id="bb" type="submit">Buscar</button>
+            </form>
+            <p class="err" id="qerr" role="alert"></p>
+            <ol class="chips2" id="chips2" aria-label="Progresso"></ol>
+            <div class="mapgrid">
+                <div class="mapbox">
+                    <div id="map"
+                        aria-label="Mapa interativo do OpenStreetMap. Use as setas para mover e + ou − para ampliar.">
+                    </div><span class="coord" id="coord">Busque um endereço ou CEP</span>
+                </div>
+                <aside class="side" id="side" aria-live="polite"></aside>
+            </div>
+        </section>
+
+        <section class="sec" id="especies" aria-labelledby="he" hidden>
+            <h2 class="big" id="he">Árvores e plantas recomendadas para este local.</h2>
+            <p class="sub" id="espnote"></p>
+            <div class="grid" id="cards"></div>
+        </section>
+
+        <!-- CAMADAS -->
+        <section class="sec" id="camadas" aria-labelledby="hc2">
+            <div class="two">
+                <div>
+                    <h2 class="big" id="hc2">Camadas de dados, lidas em conjunto.</h2>
+                    <p class="sub">A proposta do ReFlora é cruzar informações ambientais, climáticas e de solo para
+                        apoiar a recomendação de espécies nativas e o planejamento da restauração.</p>
+                    <p class="note"><b>Fontes integradas (gratuitas):</b> OpenStreetMap + Leaflet (mapa), Overpass
+                        (cobertura mapeada), Flora e Funga do Brasil, GBIF (inclui registros de herbário), iNaturalist e
+                        Wikipédia (fotos). <b>Em desenvolvimento:</b> camada oficial do MapBiomas e modelo de
+                        recomendação por IA.</p>
+                    <p class="note"><b>Neste protótipo:</b> a lista de espécies é curada e não depende do local; nomes,
+                        famílias e fotos vêm de fontes reais.</p>
+                </div>
+                <div class="stack" role="img"
+                    aria-label="Quatro camadas empilhadas: relevo, solo, clima e recomendação">
+                    <div class="layer" style="--y:120px;--c:#123d28cc">Relevo</div>
+                    <div class="layer" style="--y:42px;--c:#2a7d4fdd">Solo</div>
+                    <div class="layer" style="--y:-36px;--c:#c98a4acc">Clima</div>
+                    <div class="layer" style="--y:-114px;--c:#4fd27acc">Recomendação</div>
+                </div>
+            </div>
+        </section>
+
     </main>
-    <footer>ReFlora — Projeto de Inovação, Senac Minas Contagem. Indicadores da tela inicial são fictícios; não
-        substitui laudo técnico.</footer>
+    <footer>Copyright © 2026. ReFlora — Inteligência ambiental para regenerar o futuro</footer>
 
     <dialog id="dlg">
         <div id="dc"></div>
         <p><button id="dx" type="button">Fechar</button></p>
     </dialog>
-    <button id="ap" type="button" aria-expanded="false" aria-controls="app">♿ Acessibilidade</button>
+    <button id="ap" type="button" aria-expanded="false" aria-controls="app" aria-label="Acessibilidade">♿
+        Acessibilidade</button>
     <div id="app" role="region" aria-label="Painel de acessibilidade">
         <div style="display:flex;gap:8px"><button id="fm" type="button" aria-label="Diminuir fonte">A−</button><button
                 id="fp" type="button" aria-label="Aumentar fonte">A+</button></div>
